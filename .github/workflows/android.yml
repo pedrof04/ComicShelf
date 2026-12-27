@@ -1,0 +1,126 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+  workflow_dispatch:
+
+# Um build novo cancela o anterior ainda em curso (poupa minutos).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  build:
+    name: Testes, lint e APK assinado
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Versão
+        id: version
+        run: |
+          base=$(grep '^comicshelf.versionBase=' gradle.properties | cut -d= -f2)
+          # As versões 1 a 12 saíram de outro repositório: a numeração continua a partir daí.
+          code=$(( ${{ github.run_number }} + 12 ))
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "version=${base}.${code}" >> "$GITHUB_OUTPUT"
+
+      - name: Testes unitários e lint
+        run: ./gradlew test lint
+
+      - name: Confirmar segredos de assinatura
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          missing=""
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -z "${!name}" ] && missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Faltam segredos do GitHub:$missing. O APK nunca é assinado com outra chave."
+            exit 1
+          fi
+
+      - name: APK de release assinado
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+        run: |
+          export SIGNING_STORE_FILE="$RUNNER_TEMP/release.jks"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$SIGNING_STORE_FILE"
+          ./gradlew assembleRelease
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/ComicShelf-${{ steps.version.outputs.version }}.apk"
+
+      - name: Apagar a chave do runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: dist/*.apk
+          retention-days: 3
+          if-no-files-found: error
+
+  release:
+    name: Publicar Release
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: dist
+
+      - name: Resumo das alterações
+        run: |
+          prev=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          range=${prev:+$prev..}HEAD
+          {
+            echo "## Alterações"
+            git log --no-merges --pretty='- %s (%h)' $range
+            echo
+            echo "Instalar: descarregar o .apk abaixo no tablet e abrir. Atualiza por cima da versão anterior."
+          } > notes.md
+          cat notes.md
+
+      - name: Criar Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "v$VERSION" dist/*.apk \
+            --title "ComicShelf $VERSION" \
+            --notes-file notes.md \
+            --target "$GITHUB_SHA"

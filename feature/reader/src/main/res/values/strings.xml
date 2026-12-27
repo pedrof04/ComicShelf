@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_page_of">Página %1$d de %2$d</string>
+    <string name="reader_pages_of">Páginas %1$d–%2$d de %3$d</string>
+    <string name="reader_ready">extraídas %1$d de %2$d</string>
+    <string name="reader_first_page">1.ª página em %1$d ms</string>
+    <string name="reader_close">Fechar</string>
+    <string name="reader_next">A seguir na coleção</string>
+    <string name="reader_read_next">Ler</string>
+    <string name="reader_auto_contrast">Contraste automático</string>
+    <string name="reader_settings">Definições</string>
+    <string name="reader_page_failed">Página danificada: não foi possível mostrá-la.</string>
+    <string name="settings_animation">Virar a página</string>
+    <string name="animation_paper">Papel</string>
+    <string name="animation_slide">Deslizar</string>
+    <string name="animation_none">Sem animação</string>
+    <string name="settings_reduce_motion">O sistema pede para reduzir animações: as páginas mudam sem animação.</string>
+    <string name="tune_title">Afinação do papel</string>
+    <string name="tune_curvature">Curvatura</string>
+    <string name="tune_shadow">Sombra</string>
+    <string name="tune_duration">Duração (ms)</string>
+    <string name="tune_sensitivity">Sensibilidade</string>
+    <string name="tune_back">Imagem no verso (uma página)</string>
+    <string name="tune_copy">Copiar valores</string>
+    <string name="tune_copied">Valores copiados</string>
+    <string name="tune_reset">Repor</string>
+</resources>

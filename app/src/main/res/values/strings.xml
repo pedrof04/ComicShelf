@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ComicShelf</string>
+    <string name="settings_title">Definições</string>
+    <string name="settings_back">Voltar</string>
+    <string name="settings_library">Biblioteca</string>
+    <string name="settings_reindex">Reindexar tudo</string>
+    <string name="settings_reindex_help">Volta a ler todos os comics (capas, ComicInfo.xml, nomes). Normalmente não é preciso: ao abrir a app, só os ficheiros novos ou alterados são lidos.</string>
+    <string name="open_failed">Não foi possível abrir %1$s.</string>
+    <string name="home_version">Versão %1$s (%2$d)</string>
+    <string name="home_open">Abrir um ficheiro avulso</string>
+    <string name="home_opening">A abrir…</string>
+    <string name="home_open_help">Abre um comic que não está na biblioteca (CBZ, CBR, CBT, PDF). O progresso também fica guardado.</string>
+    <string name="home_last_result">Último ficheiro: %1$s · %2$s · %3$d páginas · aberto em %4$d ms</string>
+
+    <string name="error_unsupported">Formato não suportado.</string>
+    <string name="error_corrupt">O ficheiro está danificado ou não é um comic.</string>
+    <string name="error_encrypted">O ficheiro está protegido por palavra-passe.</string>
+    <string name="error_no_pages">O ficheiro não tem imagens.</string>
+    <string name="error_io">Não foi possível ler o ficheiro.</string>
+
+    <string name="log_title">Registo de erros</string>
+    <string name="log_share">Partilhar registo de erros</string>
+    <string name="log_help">Guarda as falhas num ficheiro local. Nada é enviado sem carregares aqui, e nunca inclui palavras-passe.</string>
+    <string name="log_empty">O registo está vazio.</string>
+    <string name="fetch_failed">Não foi possível transferir %1$s. A NAS está ligada?</string>
+    <string name="downloads_title">Cópias da NAS</string>
+    <string name="downloads_help">Comics da NAS abertos ou transferidos ficam no tablet para ler sem rede. Ao passar o limite, apagam-se primeiro os abertos há mais tempo; os transferidos à mão (fixados) nunca são apagados. Os originais na NAS nunca são tocados.</string>
+    <string name="downloads_usage">%1$s em %2$d comics · limite %3$s</string>
+    <string name="downloads_limit">Limite</string>
+    <string name="downloads_clear">Apagar cópias não fixadas</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_system">Do sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="backup_title">Cópia de segurança</string>
+    <string name="backup_help">Guarda o progresso de leitura e as correções de série num ficheiro, para outro tablet ou depois de reinstalar. Ao importar, de cada comic fica o registo mais recente. Não inclui comics, fontes nem palavras-passe.</string>
+    <string name="backup_export">Exportar</string>
+    <string name="backup_import">Importar</string>
+    <string name="backup_exported">Exportados %1$d registos.</string>
+    <string name="backup_export_failed">Não foi possível exportar.</string>
+    <string name="backup_imported">Importado: %1$d progressos e %2$d correções (%3$d mantidos por serem mais antigos).</string>
+    <string name="backup_not_backup">Esse ficheiro não é uma cópia do ComicShelf.</string>
+    <string name="backup_import_failed">Não foi possível importar.</string>
+    <string name="pages_cache_title">Cache de páginas</string>
+    <string name="pages_cache_help">Páginas extraídas de CBR e CB7, para voltarem a abrir logo. Ao passar o limite, apagam-se primeiro as dos comics abertos há mais tempo.</string>
+    <string name="pages_cache_usage">%1$s ocupados · limite %2$s</string>
+    <string name="pages_cache_clear">Limpar cache de páginas</string>
+</resources>

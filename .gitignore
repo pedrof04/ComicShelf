@@ -1,0 +1,18 @@
+# Chaves de assinatura: NUNCA no repositório
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing/
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+.kotlin/
+captures/
+*.apk
+*.aab
+*.iml
+.idea/
+.DS_Store

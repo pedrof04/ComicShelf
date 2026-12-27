@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone próprio: página de comic com vinhetas e o canto a virar. Zona segura: círculo de 66 dp ao centro. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sombra da página -->
+    <path
+        android:fillColor="#40000000"
+        android:pathData="M36,30 L76,30 L76,68 L62,82 L36,82 Z" />
+    <!-- Página -->
+    <path
+        android:fillColor="@color/ic_foreground"
+        android:pathData="M34,28 L74,28 L74,66 L60,80 L34,80 Z" />
+    <!-- Vinhetas -->
+    <path
+        android:fillColor="@color/ic_background"
+        android:pathData="M38,32 L52,32 L52,50 L38,50 Z M55,32 L70,32 L70,50 L55,50 Z M38,53 L70,53 L70,63 L57,76 L38,76 Z" />
+    <!-- Um toque de cor na vinheta -->
+    <path
+        android:fillColor="@color/ic_accent"
+        android:pathData="M62.5,41 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <!-- Canto a virar (verso da folha) -->
+    <path
+        android:fillColor="@color/ic_accent"
+        android:pathData="M74,66 L60,80 L62,68 Z" />
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M62,68 L74,66 L73,67.5 L63.2,69.2 Z" />
+</vector>

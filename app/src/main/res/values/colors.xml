@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="shelf_background">#FFECE8E1</color>
+    <color name="ic_background">#FF1B1A19</color>
+    <color name="ic_foreground">#FFF1ECE2</color>
+    <color name="ic_accent">#FFD9452B</color>
+</resources>
