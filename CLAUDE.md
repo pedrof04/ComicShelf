@@ -57,5 +57,6 @@ gh workflow run android.yml    # build manual
 - Nada de comics reais, capas, endereços da NAS ou credenciais no repositório; testes geram os seus ficheiros.
 - `*.jks`/`*.keystore` estão no `.gitignore`. A chave nunca vai para o repo, logs ou artefactos.
 - Textos da interface em português de Portugal, em `strings.xml`.
+- `README.md` em inglês; os nomes dos botões ficam como aparecem na app, com a tradução ao lado.
 - Repositório público: nada de emails, nomes, aparelhos, servidores ou caminhos pessoais em ficheiros, commits ou releases. Commits com o email `noreply` do GitHub.
 - Se uma decisão se revelar errada: explicar e propor alternativa antes de mudar.
