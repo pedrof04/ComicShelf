@@ -16,3 +16,7 @@ captures/
 *.iml
 .idea/
 .DS_Store
+
+# Notas privadas: só no PC, nunca no repositório público
+/PLANO-leitor-comics-android.md
+/CLAUDE.local.md
