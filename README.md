@@ -25,6 +25,21 @@ No accounts, no ads, no telemetry: the app only talks to your local network (or 
 
 > The app's interface is currently in European Portuguese only. This README gives the on-screen labels in Portuguese, with a translation.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/library-landscape.jpg" alt="Library in landscape: a pinned collection at the top, with one row of covers per collection" width="90%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/page-turn-landscape.jpg" alt="Reader in landscape: two pages side by side, with the right-hand page being turned" width="90%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/library-portrait.jpg" alt="Library in portrait: Continue reading at the top, followed by a pinned collection and the other collections" width="44%">
+  <img src="docs/screenshots/page-turn-portrait.jpg" alt="Reader in portrait: a single page curling like paper" width="44%">
+</p>
+
+<p align="center"><sub>Covers and pages are blurred here on purpose, for copyright reasons. In the app they are sharp.</sub></p>
+
 ## Features
 
 **Reader**
